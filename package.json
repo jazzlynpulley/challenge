@@ -1,33 +1,60 @@
 {
-  "name": "challenge",
+  "name": "people-directory",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "A small SSR React framework, a caching fetch library and a demo People Directory app.",
+  "license": "ISC",
+  "author": "",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
   "scripts": {
     "build": "npm run build:server && npm run build:client",
-    "build:server": "rm -rf dist && mkdir dist && cp ./framework/mock-server/mockServiceWorker.js dist/ && esbuild ./framework/server/index.js --bundle --minify --platform=node --outfile=dist/server.js",
-    "build:client": "esbuild ./framework/client/index.js --bundle --minify --platform=browser --outfile=dist/client.js",
-    "start": "npm run build && node dist/server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "@types/node": "^20.12.12",
-    "@types/react": "^18.3.2",
-    "@types/react-dom": "^18.3.0",
-    "esbuild": "^0.21.3"
+    "build:server": "rm -rf dist && mkdir dist && cp ./framework/mock-server/mockServiceWorker.js dist/ && esbuild ./framework/server/index.ts --bundle --minify --sourcemap --platform=node --target=node22 --outfile=dist/server.js",
+    "build:client": "esbuild ./framework/client/index.tsx --bundle --minify --sourcemap --platform=browser --target=es2020 --outfile=dist/client.js",
+    "start": "npm run build && node --enable-source-maps dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test",
+    "msw:init": "msw init framework/mock-server --no-save"
   },
   "dependencies": {
     "fastify": "^4.27.0",
-    "msw": "^2.3.0",
+    "msw": "2.15.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "valibot": "^0.30.0"
   },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.11",
+    "@types/react": "^18.3.2",
+    "@types/react-dom": "^18.3.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "jsdom": "31.0.1",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  },
   "msw": {
     "workerDirectory": [
-      "mockServer"
+      "framework/mock-server"
     ]
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "msw@2.15.0": true,
+    "fsevents": false
   }
 }
